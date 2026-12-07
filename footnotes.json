@@ -1,8 +1,7 @@
 {
-  "_about": "Public footnotes, keyed by 'show date|song name' exactly as in the setlist data. Only what is written here is shown on the site.",
-  "2026-05-15|Good Day to Die": "Harry Hood intro into the reggae section.",
+  "_about": "Public footnotes, keyed by 'show date|song name' as shown on the site. Only what is written here is shown. An empty string means the data has a note for that song that is deliberately left off the site.",
+  "2026-05-15|Good Day to Die": "",
   "2026-05-15|Chains": "Ended in a Harry Hood jam.",
-  "2026-05-15|So Over You": "Hey Jude tease in chorus 4.",
   "2026-05-15|Outward Bound": "Stairway to Heaven outro.",
   "2026-05-15|Tweeprise": "Not on the written setlist.",
   "2026-10-02|Good Day to Die": "Band intros in the reggae section.",

@@ -131,7 +131,7 @@ def build_model(data, venues, footnotes, credits):
             fns = [footnotes.get(f'{sid}|{p["song"]}'), extras.get(p["song"], {}).get("note"),
                    "Not on the written setlist." if p["added"] else None]
             p["fn"] = " ".join(f for f in fns if f) or None
-            if p["noted"] and not p["fn"]:
+            if p["noted"] and not p["fn"] and f'{sid}|{p["song"]}' not in footnotes:
                 print(f'  note not published (no entry in footnotes.json): {sid} | {p["song"]}')
         show["secs"] = sum(p["len"] or 0 for p in pl)
         show["timed"] = show["secs"] > 0
