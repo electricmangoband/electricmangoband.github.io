@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Stats · Electric Mango</title>
+<meta name="description" content="Track the Electric Mango shows you were at and the songs you have seen.">
+<meta property="og:title" content="My Stats · Electric Mango">
+<meta property="og:description" content="Track the Electric Mango shows you were at and the songs you have seen.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3a0d4a">
+<link rel="icon" href="assets/mango.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=aakjnbim">
+</head>
+<body data-root="">
+<header class="top">
+<a class="brand" href="index.html">ELECTRIC MANGO</a>
+<div class="tag">Setlists &amp; stats</div>
+</header>
+<nav class="tabs" aria-label="Main"><a href="index.html">Shows</a><a href="songs/index.html">Songs</a><a href="stats.html">Stats</a><a href="me.html" class=on aria-current=page>My Stats</a></nav>
+<main>
+<h1 class="h">My Stats</h1>
+<p class="lede">Tick every show you were at. Your list is saved in this browser only.</p>
+<ol class="checks card"><li><div><a href="shows/2026-12-05.html">Dec 5, 2026</a><small>Adam&#x27;s House · Boulder, CO</small></div><label class="attend"><input type="checkbox" data-attend="2026-12-05"><span class="off">+ I was there</span><span class="yes">✓ I was there</span></label></li><li><div><a href="shows/2026-10-09.html">Oct 9, 2026</a><small>Roots Music Project · Boulder, CO</small></div><label class="attend"><input type="checkbox" data-attend="2026-10-09"><span class="off">+ I was there</span><span class="yes">✓ I was there</span></label></li><li><div><a href="shows/2026-10-03.html">Oct 3, 2026</a><small>Denver Porchfest · Denver, CO</small></div><label class="attend"><input type="checkbox" data-attend="2026-10-03"><span class="off">+ I was there</span><span class="yes">✓ I was there</span></label></li><li><div><a href="shows/2026-10-02.html">Oct 2, 2026</a><small>Number Thirty Eight · Denver, CO</small></div><label class="attend"><input type="checkbox" data-attend="2026-10-02"><span class="off">+ I was there</span><span class="yes">✓ I was there</span></label></li><li><div><a href="shows/2026-08-29.html">Aug 29, 2026</a><small>Tulagi · Boulder, CO</small></div><label class="attend"><input type="checkbox" data-attend="2026-08-29"><span class="off">+ I was there</span><span class="yes">✓ I was there</span></label></li><li><div><a href="shows/2026-05-15.html">May 15, 2026</a><small>Artie Sandstone Studio · Boulder, CO</small></div><label class="attend"><input type="checkbox" data-attend="2026-05-15"><span class="off">+ I was there</span><span class="yes">✓ I was there</span></label></li></ol>
+<noscript><p class="lede">My Stats needs JavaScript turned on.</p></noscript>
+<div id="me" hidden>
+<div class="tiles" id="me-tiles"></div>
+<div class="card pad"><div class="s-label" id="me-progress-label"></div><div class="s-bar leaf"><i id="me-progress"></i></div></div>
+<h2 class="h">Most seen</h2>
+<div class="card pad" id="me-most"></div>
+<h2 class="h">Songs you’ve seen</h2>
+<div class="chiplist" id="me-seen"></div>
+<h2 class="h">Still to catch</h2>
+<div class="chiplist" id="me-never"></div>
+<p class="key"><button type="button" class="reset" id="me-reset">Clear my shows</button></p>
+</div>
+<p class="lede" id="me-empty" hidden>Nothing ticked yet. Pick a show above to see your stats.</p>
+</main>
+<footer>
+<p><b>Electric Mango</b> · Boulder / Denver, Colorado · <a href="https://www.instagram.com/electricmangomusic/" rel="noopener">Instagram</a></p>
+<p>Song lengths are approximate. “I was there” lives only in your browser: no accounts, nothing sent anywhere.</p>
+</footer>
+<script src="assets/data.js?v=aakjnbim"></script>
+<script src="assets/site.js?v=aakjnbim"></script>
+</body>
+</html>

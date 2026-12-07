@@ -1,0 +1,9 @@
+{
+  "_about": "Where each show was, keyed by show date (YYYY-MM-DD). 'event' is optional. Venue and city only: never a street address.",
+  "2026-05-15": {"venue": "Artie Sandstone Studio", "city": "Boulder, CO", "event": "Debut show"},
+  "2026-08-29": {"venue": "Tulagi", "city": "Boulder, CO", "event": "Boulder Roots Fest"},
+  "2026-10-02": {"venue": "Number Thirty Eight", "city": "Denver, CO", "event": "Sunnyside wrap party"},
+  "2026-10-03": {"venue": "Denver Porchfest", "city": "Denver, CO", "event": ""},
+  "2026-10-09": {"venue": "Roots Music Project", "city": "Boulder, CO", "event": "Be Like Ellie 3rd Annual Concert"},
+  "2026-12-05": {"venue": "Adam's House", "city": "Boulder, CO", "event": "House show"}
+}

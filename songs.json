@@ -1,0 +1,8 @@
+{
+  "_about": "Song credits the site adds on top of the covers list in the setlist data, keyed by song name exactly as in that data. 'kind' replaces the Original/Cover label and 'credit' follows it; 'count_as' (original or cover) says where the song goes in the originals vs. covers numbers.",
+  "Rescue Me -> Werewolves": {
+    "kind": "Original into a cover",
+    "credit": "Werewolves of London (Warren Zevon)",
+    "count_as": "original"
+  }
+}
