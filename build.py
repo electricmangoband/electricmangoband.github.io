@@ -144,9 +144,9 @@ def build_model(data, venues, footnotes, credits):
                 if cover is None and len(p["parts"]) > 1 and all(x in covers for x in p["parts"]):
                     cover = " / ".join(covers[x] for x in p["parts"] if covers[x] != "cover") or "cover"
                 extra = extras.get(p["song"], {})
-                is_cover = extra["count_as"] == "cover" if extra.get("count_as") else cover is not None
+                is_cover = extra["count_as"] == "cover" if extra.get("count_as") else bool(cover or extra.get("artist"))
                 s = songs[p["slug"]] = {"name": p["song"], "slug": p["slug"], "is_cover": is_cover,
-                                        "artist": "" if cover in (None, "cover") else cover,
+                                        "artist": extra.get("artist") or ("" if cover in (None, "cover") else cover),
                                         "kind": extra.get("kind", ""), "by": extra.get("by", ""),
                                         "perfs": [], "shows": [], "open": 0, "close": 0}
             elif s["name"] != p["song"]:
@@ -177,11 +177,11 @@ def build_model(data, venues, footnotes, credits):
 
 
 def by_text(s):
-    """The small credit shown next to a song: "originally by ..." for covers."""
+    """The small credit shown next to a song: the original artist, for covers."""
     if s["by"]:
         return s["by"]
     if s["is_cover"]:
-        return f'originally by {s["artist"]}' if s["artist"] else "cover"
+        return s["artist"] or "cover"
     return ""
 
 
