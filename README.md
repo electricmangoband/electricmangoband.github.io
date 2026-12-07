@@ -11,7 +11,7 @@ Setlists and song stats for every Electric Mango show: what was played, in what 
 | `build.py` | Reads the setlist data and writes the whole site. Plain Python 3.9+, no packages. |
 | `venues.json` | Venue, city and event for each show date. |
 | `footnotes.json` | Footnotes shown under a setlist (teases, jams, songs added on the night). |
-| `songs.json` | Song credits the setlist data's covers list can't express, such as an original that runs into a cover. |
+| `songs.json` | Song names and credits the setlist data can't express: a song shown under another name, an original that runs into a cover, a footnote for every time a song is played. |
 | `static/` | The stylesheet, the script behind "I was there" and My Stats, the icon, and the band logo images (header, link previews, home-screen icon). |
 | `docs/` | The built site, served by GitHub Pages. Never edit it by hand: the next build replaces it. |
 

@@ -17,7 +17,7 @@ The setlist data is one JSON file:
            entry, "A -> B", with one length
   added  = played but not on the written setlist
 Only those fields are read. Venues come from venues.json, footnotes from
-footnotes.json and extra song credits from songs.json, so nothing else in the
+footnotes.json and song names and credits from songs.json, so nothing else in the
 data file reaches the site.
 
 Plain Python 3.9+, no packages.
@@ -92,7 +92,9 @@ def plural(n, word):
 # ---------- the model: shows, songs and their stats ----------
 
 def build_model(data, venues, footnotes, credits):
-    covers = data.get("covers", {})
+    renames = credits.get("renames", {})
+    extras = credits.get("songs", {})
+    covers = {renames.get(k, k): v for k, v in data.get("covers", {}).items()}
     raw = sorted(data["shows"], key=lambda s: s["date"])
     shows, songs, per_date = [], {}, Counter()
     for n, sh in enumerate(raw, 1):
@@ -106,6 +108,7 @@ def build_model(data, venues, footnotes, credits):
         for st in sh["sets"]:
             one = {"name": st["name"], "songs": []}
             for x in st["songs"]:
+                x = dict(x, song=renames.get(x["song"], x["song"]))
                 if x.get("inside") and one["songs"]:
                     # Played inside the song before it: the two are one entry, "A -> B", with one length.
                     p = one["songs"][-1]
@@ -125,7 +128,9 @@ def build_model(data, venues, footnotes, credits):
         pl = show["played"]
         for p in pl:
             p["slug"] = slugify(p["song"])
-            p["fn"] = footnotes.get(f'{sid}|{p["song"]}') or ("Not on the written setlist." if p["added"] else None)
+            fns = [footnotes.get(f'{sid}|{p["song"]}'), extras.get(p["song"], {}).get("note"),
+                   "Not on the written setlist." if p["added"] else None]
+            p["fn"] = " ".join(f for f in fns if f) or None
             if p["noted"] and not p["fn"]:
                 print(f'  note not published (no entry in footnotes.json): {sid} | {p["song"]}')
         show["secs"] = sum(p["len"] or 0 for p in pl)
@@ -138,14 +143,15 @@ def build_model(data, venues, footnotes, credits):
                 cover = covers.get(p["song"])
                 if cover is None and len(p["parts"]) > 1 and all(x in covers for x in p["parts"]):
                     cover = " / ".join(covers[x] for x in p["parts"] if covers[x] != "cover") or "cover"
-                extra = credits.get(p["song"], {})
+                extra = extras.get(p["song"], {})
                 is_cover = extra["count_as"] == "cover" if extra.get("count_as") else cover is not None
                 s = songs[p["slug"]] = {"name": p["song"], "slug": p["slug"], "is_cover": is_cover,
                                         "artist": "" if cover in (None, "cover") else cover,
-                                        "kind": extra.get("kind", ""), "credit": extra.get("credit", ""),
+                                        "kind": extra.get("kind", ""), "by": extra.get("by", ""),
                                         "perfs": [], "shows": [], "open": 0, "close": 0}
             elif s["name"] != p["song"]:
                 die(f'two song names share the page name "{p["slug"]}": {s["name"]} / {p["song"]}')
+            p["by"] = by_text(s)
             p["debut"] = not s["perfs"]
             p["gap"] = None if p["debut"] else n - s["perfs"][-1]["show"]["n"]
             s["perfs"].append(p)
@@ -168,6 +174,15 @@ def build_model(data, venues, footnotes, credits):
         s["timed"] = timed
     ranked = sorted(songs.values(), key=lambda s: (-s["times"], s["first"]["date"], s["name"]))
     return shows, ranked
+
+
+def by_text(s):
+    """The small credit shown next to a song: "originally by ..." for covers."""
+    if s["by"]:
+        return s["by"]
+    if s["is_cover"]:
+        return f'originally by {s["artist"]}' if s["artist"] else "cover"
+    return ""
 
 
 # ---------- page shell ----------
@@ -269,7 +284,8 @@ def home_page(shows, ranked, data, ver):
                 sup = f'<sup>{nums[p["fn"]]}</sup>' if p["fn"] else ""
                 last = i == len(st["songs"]) - 1
                 join = ' <span class="seg">→</span> ' if p["seg"] and not last else ("" if last else ", ")
-                parts.append(f'<span class="sn">{song_link(p, "")}{sup}</span>{join}')
+                by = f' <small class="by">{nm(p["by"])}</small>' if p["by"] else ""
+                parts.append(f'<span class="sn">{song_link(p, "")}{sup}</span>{by}{join}')
             lines.append(f'<p class="setline"><b>{esc(st["name"])}:</b> {"".join(parts)}</p>')
         notes = "".join(f'<p class="fn"><sup>{k}</sup> {nm(t)}</p>' for t, k in nums.items())
         href = f'shows/{show["id"]}.html'
@@ -307,8 +323,9 @@ def show_page(show, shows, ver):
             badge = '<span class="badge">debut</span>' if p["debut"] else ""
             seg = ' <span class="seg" title="straight into the next song">→</span>' if p["seg"] else ""
             right = f'<span class="len">{mmss(p["len"])}</span>' if p["len"] else '<span class="len dim">–</span>'
+            by = f'<small class="by">{nm(p["by"])}</small>' if p["by"] else ""
             rows.append(f'<li><span class="k">{k}</span>'
-                        f'<span class="t">{song_link(p, root)}{sup}{seg} {badge}</span>{right}</li>')
+                        f'<span class="t">{song_link(p, root)}{sup}{seg} {badge}{by}</span>{right}</li>')
         secs = sum(p["len"] or 0 for p in st["songs"])
         tot = f'<span>{dur(secs)}</span>' if secs else ""
         blocks.append(f'<section class="card set"><h2>{esc(st["name"])}{tot}</h2><ol class="songs">{"".join(rows)}</ol></section>')
@@ -347,11 +364,12 @@ def show_page(show, shows, ver):
 
 
 def kind(s):
+    by = by_text(s)
     if s["kind"]:
-        return s["kind"] + (f' · {s["credit"]}' if s["credit"] else "")
+        return s["kind"] + (f" · {by}" if by else "")
     if not s["is_cover"]:
         return "Original"
-    return f'Cover · {s["artist"]}' if s["artist"] else "Cover"
+    return f"Cover · {by}" if s["artist"] else "Cover"
 
 
 def song_page(s, shows, ver):
@@ -491,7 +509,7 @@ def stats_page(shows, ranked, ver):
              + split_bar("Minutes of music (timed shows)", t_o, t_c, lambda x: str(int(round(x / 60)))))
     for x in ranked:
         if x["kind"]:
-            split += (f'<p class="fn">{link(x)} ({esc(x["kind"].lower())}) is counted with the '
+            split += (f'<p class="fn">{link(x)} ({nm(x["kind"].lower())}) is counted with the '
                       f'{"covers" if x["is_cover"] else "originals"}.</p>')
 
     facts = []
