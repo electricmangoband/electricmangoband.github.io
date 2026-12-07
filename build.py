@@ -407,8 +407,9 @@ def song_page(s, shows, ver):
 <h2 class="h">Every version</h2>
 <ol class="versions card">{''.join(rows)}</ol>
 <p class="key">Gap = shows since the time before. Lengths are approximate.</p>"""
-    desc = f'{s["name"]}: played at {s["times"]} of {total} {BAND} shows.'
-    return page(s["name"], body, root, "songs", ver, desc)
+    name = s["name"].replace("->", "→")
+    desc = f'{name}: played at {s["times"]} of {total} {BAND} shows.'
+    return page(name, body, root, "songs", ver, desc)
 
 
 def songs_index(ranked, shows, ver):
