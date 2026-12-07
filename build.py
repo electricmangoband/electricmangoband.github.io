@@ -91,6 +91,15 @@ def plural(n, word):
 
 # ---------- the model: shows, songs and their stats ----------
 
+def rename_text(text, renames):
+    """Apply song renames inside free text (a show's setlist notes)."""
+    for old, new in renames.items():
+        tail = new[len(old):] if new.startswith(old) else ""
+        rx = r"\b" + re.escape(old) + r"\b" + (f"(?!{re.escape(tail)})" if tail else "")
+        text = re.sub(rx, lambda m: new, text)
+    return text
+
+
 def build_model(data, venues, footnotes, credits):
     renames = credits.get("renames", {})
     extras = credits.get("songs", {})
@@ -104,7 +113,8 @@ def build_model(data, venues, footnotes, credits):
         if not v or not v.get("venue"):
             die(f"no venue for the {sid} show: add it to venues.json")
         show = {"n": n, "id": sid, "date": sh["date"], "venue": v["venue"], "city": v.get("city", ""),
-                "event": v.get("event", ""), "changes": sh.get("changes", ""), "sets": [], "played": []}
+                "event": v.get("event", ""), "changes": rename_text(sh.get("changes", ""), renames),
+                "sets": [], "played": []}
         for st in sh["sets"]:
             one = {"name": st["name"], "songs": []}
             for x in st["songs"]:

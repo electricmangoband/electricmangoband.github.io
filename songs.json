@@ -1,7 +1,8 @@
 {
   "_about": "Song names and credits the site adds on top of the setlist data. 'renames' maps a name in the data to the name shown on the site. 'songs' is keyed by the name shown: 'artist' sets a cover's original artist, 'kind' replaces the Original/Cover label, 'by' replaces the small artist text, 'count_as' (original or cover) overrides the covers list and says where the song goes in the originals vs. covers numbers, and 'note' is a footnote shown every time the song is played.",
   "renames": {
-    "Rescue Me -> Werewolves": "Rescue Me -> Werewolves of London"
+    "Rescue Me -> Werewolves": "Rescue Me -> Werewolves of London",
+    "Tweeprise": "Tweezer Reprise"
   },
   "songs": {
     "Rescue Me -> Werewolves of London": {
@@ -18,6 +19,9 @@
     },
     "So Over You": {
       "note": "Hey Jude tease."
+    },
+    "Tweezer Reprise": {
+      "artist": "Phish"
     }
   }
 }
