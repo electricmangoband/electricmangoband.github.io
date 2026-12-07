@@ -15,12 +15,10 @@ small { color: var(--muted); }
 [hidden] { display: none !important; }
 
 /* header + tabs */
-.top { padding: 20px 16px 14px; color: #fff;
-  background: radial-gradient(circle at 92% 0%, #ffe14d 0, #ffa126 16%, #ff4b5c 38%, #6a24c9 72%, #3a0d4a 100%); }
-.brand { display: inline-block; font: 800 clamp(30px, 9.5vw, 46px)/1 var(--display); letter-spacing: 1px; color: #fff;
-  text-decoration: none; text-shadow: 3px 3px 0 var(--ink); }
-.tag { margin-top: 6px; font: 600 12px/1.2 var(--display); letter-spacing: 3px; text-transform: uppercase; }
-.top > * { max-width: 760px; margin-left: auto; margin-right: auto; display: block; }
+.top { padding: 4px 16px 14px; color: #fff; background: #000; text-align: center; }
+.brand { display: block; max-width: 400px; margin: 0 auto; }
+.brand img { display: block; width: 100%; height: auto; }
+.tag { margin-top: -2px; font: 600 12px/1.2 var(--display); letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
 .tabs { position: sticky; top: 0; z-index: 5; background: var(--ink); }
 .tabs { display: flex; justify-content: center; }
 .tabs a { flex: 1; max-width: 190px; text-align: center; padding: 12px 4px 9px; color: #fff; text-decoration: none;
@@ -189,7 +187,7 @@ ol.card { margin: 0 4px 16px 0; }
 
 @media (min-width: 600px) {
   .tiles { grid-template-columns: repeat(4, 1fr); }
-  .top { padding: 28px 20px 18px; }
+  .top { padding: 6px 20px 18px; }
   main { padding-top: 22px; }
   .facts { grid-template-columns: 1fr 1fr; column-gap: 24px; }
 }

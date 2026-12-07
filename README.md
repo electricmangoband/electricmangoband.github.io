@@ -12,7 +12,7 @@ Setlists and song stats for every Electric Mango show: what was played, in what 
 | `venues.json` | Venue, city and event for each show date. |
 | `footnotes.json` | Footnotes shown under a setlist (teases, jams, songs added on the night). |
 | `songs.json` | Song credits the setlist data's covers list can't express, such as an original that runs into a cover. |
-| `static/` | The stylesheet, the script behind "I was there" and My Stats, and the icon. |
+| `static/` | The stylesheet, the script behind "I was there" and My Stats, the icon, and the band logo images (header, link previews, home-screen icon). |
 | `docs/` | The built site, served by GitHub Pages. Never edit it by hand: the next build replaces it. |
 
 ## After a show

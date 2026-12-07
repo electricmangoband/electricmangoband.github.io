@@ -38,6 +38,7 @@ OUT = os.path.join(HERE, "docs")
 STATIC = os.path.join(HERE, "static")
 BAND = "Electric Mango"
 INSTAGRAM = "https://www.instagram.com/electricmangomusic/"
+SITE_URL = "https://electricmangoband.github.io/"   # for link previews (og:image)
 BASE_PATH = "/"          # where the site sits on its host; only the 404 page needs it
 KEEP = {"CNAME"}         # files in docs/ that a rebuild leaves alone
 
@@ -190,13 +191,15 @@ def page(title, body, root, active, ver, desc=""):
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#3a0d4a">
+<meta property="og:image" content="{SITE_URL}assets/logo-square.jpg">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="{root}assets/mango.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}assets/site.css?v={ver}">
 </head>
 <body data-root="{root}">
 <header class="top">
-<a class="brand" href="{root}index.html">ELECTRIC MANGO</a>
+<a class="brand" href="{root}index.html"><img src="{root}assets/logo-wide.jpg" width="1200" height="733" alt="Electric Mango"></a>
 <div class="tag">Setlists &amp; stats</div>
 </header>
 <nav class="tabs" aria-label="Main">{nav}</nav>
@@ -639,6 +642,9 @@ def main():
     write("assets/site.css", css)
     write("assets/site.js", js)
     write("assets/mango.svg", icon)
+    for name in sorted(os.listdir(STATIC)):           # images: copied as they are
+        if name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+            shutil.copyfile(os.path.join(STATIC, name), os.path.join(OUT, "assets", name))
     write("assets/data.js", djs)
     write("index.html", home_page(shows, ranked, data, ver))
     write("stats.html", stats_page(shows, ranked, ver))
